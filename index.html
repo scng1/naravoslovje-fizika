@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mit ali resnica? Fizika in naravoslovje</title>
+<style>
+:root{--bg:#f2f6fc;--card:#fff;--ink:#14213d;--mut:#5b6b85;--line:#dbe3ef;--acc:#2563eb;--yes:#16a34a;--no:#dc2626;--yb:#dcfce7;--nb:#fee2e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--ink:#e8eefc;--mut:#9fb0cf;--line:#26344f;--acc:#60a5fa;--yb:#0f3d27;--nb:#4a1717}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--ink:#e8eefc;--mut:#9fb0cf;--line:#26344f;--acc:#60a5fa;--yb:#0f3d27;--nb:#4a1717}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,#2563eb22,transparent 45%),radial-gradient(circle at 90% 20%,#16a34a1f,transparent 40%),var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 50px}
+.top{text-align:center;margin-bottom:22px}.top svg{width:84px;height:84px}.top h1{font-size:clamp(34px,8vw,52px);margin:6px 0;letter-spacing:-.03em;line-height:1.1}.top h1 span{color:var(--acc)}.top p{color:var(--mut);margin:0}
+.orb{transform-origin:50px 50px;animation:spin 6s linear infinite}.orb2{animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 34px #0f1f4d14;animation:pop .45s ease both}
+h2{margin:0 0 12px;font-size:22px}.hint,.mut{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:30px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;transition:.2s}.chip:hover{border-color:var(--acc)}.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.primary{width:100%;border:0;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font:700 18px inherit;font-family:inherit;padding:15px;cursor:pointer;transition:transform .2s,filter .2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.meta{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--mut)}.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 20px}.track div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#16a34a);transition:width .4s}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:#2563eb1c;border-radius:20px;padding:3px 12px}
+.stmt{font-size:clamp(22px,5vw,28px);line-height:1.35;margin:14px 0 22px;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border:0;border-radius:14px;padding:18px 8px;font:800 19px inherit;font-family:inherit;color:#fff;cursor:pointer;transition:transform .2s,opacity .2s}.ans:hover:not(:disabled){transform:translateY(-3px)}
+#bf{background:var(--no)}#bt{background:var(--yes)}.ans:disabled{cursor:default;opacity:.4}.ans.right{opacity:1;outline:4px solid var(--yes);outline-offset:2px}.ans.wrong{animation:shake .4s}.ans.chosen{opacity:1}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;animation:pop .35s ease both}.fb.ok{background:var(--yb)}.fb.bad{background:var(--nb)}.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:14px;width:100%;border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:12px;font:700 16px inherit;font-family:inherit;cursor:pointer}.next:hover{background:var(--acc);color:#fff}
+.big{font-size:64px;font-weight:800;text-align:center;margin:0;line-height:1.1}.end{text-align:center}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header class="top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="7" fill="#2563eb"/><g fill="none" stroke="#2563eb" stroke-width="2.5" opacity=".8"><ellipse class="orb" cx="50" cy="50" rx="42" ry="15"/><ellipse class="orb orb2" cx="50" cy="50" rx="42" ry="15" transform="rotate(60 50 50)"/><ellipse class="orb" cx="50" cy="50" rx="42" ry="15" transform="rotate(120 50 50)"/></g></svg>
+<h1>Mit ali <span>resnica?</span></h1><p>Fizika in naravoslovje: znaš ločiti dejstva od mitov?</p></header>
+
+<section id="start" class="card"><h2>Izberi temo</h2><div class="chips" id="chips"></div><p class="hint">10 naključnih trditev iz zbirke 52 vprašanj, večina jih je iz fizike. Odgovarjaš s klikom ali s tipkama M (mit) in R (resnica).</p><button id="go" class="primary" type="button">Začni kviz</button><p id="bestline" class="mut" aria-live="polite"></p></section>
+
+<section id="quiz" class="card" hidden><div class="meta"><span id="cnt"></span><span id="streak"></span><span id="score"></span></div><div class="track"><div id="bar"></div></div>
+<span class="tag" id="tag"></span><p class="stmt" id="stmt"></p>
+<div class="btns"><button class="ans" id="bf" type="button">✕ MIT</button><button class="ans" id="bt" type="button">✓ RESNICA</button></div>
+<div id="fb" class="fb" hidden aria-live="polite"><strong id="fbt"></strong><span id="fbx"></span></div><button id="nx" class="next" type="button" hidden>Naprej →</button></section>
+
+<section id="end" class="card end" hidden><h2 id="endt"></h2><p class="big" id="endn"></p><p id="endm" class="mut"></p><button id="again" class="primary" type="button">Igraj znova</button></section>
+</main>
+<script>
+"use strict";
+// [tema, trditev, ali je resnica, razlaga]  f = fizika, n = naravoslovje
+const Q=[
+["f","Težji predmeti v vakuumu padajo hitreje kot lažji.",false,"V vakuumu vsa telesa padajo z enakim pospeškom (okoli 9,8 m/s²). Astronavt Apolla 15 je to leta 1971 na Luni pokazal s kladivom in peresom."],
+["f","Zvok se po vesolju ne more širiti, ker tam ni zraka.",true,"Zvok je nihanje snovi (zraka, vode, trdnin). V vakuumu ni česa nihati, zato je vesolje tiho."],
+["f","Strela nikoli ne udari dvakrat v isto mesto.",false,"Strele pogosto zadenejo visoke stavbe in stolpe. Empire State Building zadene približno dvajsetkrat na leto."],
+["f","Poleti je toplo, ker je Zemlja takrat najbližje Soncu.",false,"Letne čase povzroča nagib Zemljine osi (23,5°). Zemlja je Soncu najbližje v začetku januarja."],
+["f","Svetloba potuje hitreje kot zvok.",true,"Svetloba preleti okoli 300 000 km na sekundo, zvok v zraku le okoli 343 m. Zato strelo vidiš prej, kot jo slišiš."],
+["f","Astronavti na ISS lebdijo, ker tam ni gravitacije.",false,"Na višini ISS je gravitacija še okoli 90 % tiste na tleh. Astronavti lebdijo, ker so skupaj s postajo v prostem padu okoli Zemlje."],
+["f","Absolutna ničla je pri −273,15 °C.",true,"To je 0 kelvinov, najnižja možna temperatura. Pri njej se gibanje delcev skoraj povsem umiri."],
+["f","Ko močno zavireš, kinetična energija kolesa izgine.",false,"Energija ne izgine, ampak se pretvori v toploto (zavore in gume se segrejejo). To je zakon o ohranitvi energije."],
+["f","Magnet privlači vse kovine.",false,"Privlačijo ga predvsem železo, nikelj in kobalt. Aluminij, baker in zlato magnet praktično ne privlači."],
+["f","Led plava na vodi, ker je manj gost od tekoče vode.",true,"Ko voda zmrzne, se molekule uredijo v mrežo z več praznine, zato je led okoli 9 % manj gost."],
+["f","Zrak ima maso.",true,"Liter zraka tehta približno 1,2 g. Zato je napihnjen balon nekoliko težji od praznega."],
+["f","Zvezde utripajo, ker se same vklapljajo in izklapljajo.",false,"Njihova svetloba je stalna. Utripanje povzroča turbulenca v ozračju, ki svetlobo ves čas rahlo lomi."],
+["f","Elektroni v žici tečejo skoraj s hitrostjo svetlobe.",false,"Posamezni elektroni se gibljejo zelo počasi (milimetre na sekundo). Hitro se širi električni signal, ne elektroni sami."],
+["f","Svetloba ima v vseh snoveh enako hitrost.",false,"Največjo hitrost ima v vakuumu. V vodi je približno četrtino počasnejša, v steklu okoli tretjino."],
+["f","Če pustiš hladilnik odprt, se kuhinja ohladi.",false,"Hladilnik toploto le premešča. Motor in kompresor ustvarjata še dodatno toploto, zato se prostor rahlo segreje."],
+["f","Črna luknja je kot sesalec, ki posesa vse v bližini.",false,"Črna luknja je zelo gosta masa. Če bi Sonce nadomestila z enako težko črno luknjo, bi Zemlja še vedno krožila okoli nje (le temno bi bilo)."],
+["f","Teža in masa sta ista količina.",false,"Masa (kg) je količina snovi in je povsod enaka. Teža je sila (N), odvisna od gravitacije. Na Luni tehtaš šestkrat manj, tvoja masa pa je ista."],
+["f","Strela je lahko vročejša od površja Sonca.",true,"Kanal strele se segreje na okoli 30 000 °C, površje Sonca pa ima približno 5500 °C."],
+["f","Težišče telesa je vedno znotraj telesa.",false,"Pri obroču, bumerangu ali skodelici je težišče lahko v zraku, zunaj snovi."],
+["f","Zvočni udar nastane, ko letalo preseže hitrost zvoka.",true,"Letalo ustvari udarni val. Ko pride do tal, zaslišimo močan pok (okoli 1235 km/h je hitrost zvoka v zraku pri 20 °C)."],
+["f","Voda v umivalniku na južni polobli vedno odteka v nasprotno smer kot na severni.",false,"Coriolisova sila je za tako majhne vrtince premajhna. Smer določata oblika umivalnika in začetno vrtenje vode."],
+["n","Ljudje uporabljamo samo 10 % možganov.",false,"Slikanje možganov pokaže, da čez dan uporabimo skoraj vsa področja. Aktivni so tudi med spanjem."],
+["n","Kri v žilah je modra, dokler ne pride v stik s kisikom.",false,"Kri je vedno rdeča: svetlo rdeča z veliko kisika, temnejša z manj. Žile so videti modre zaradi načina, kako koža prepušča svetlobo."],
+["n","Pri fotosintezi rastline sproščajo kisik.",true,"Rastline s svetlobo iz vode in CO₂ naredijo sladkor, kisik pa sprostijo v zrak."],
+["n","Netopirji so slepi.",false,"Netopirji vidijo, v temi pa se poleg tega orientirajo še z odmevom svojih ultrazvočnih klicev."],
+["n","Diamant in grafit v svinčniku sta narejena iz istega elementa.",true,"Oba sta iz ogljika, le atomi so drugače razporejeni: v diamantu v trdni mreži, v grafitu v plasteh."],
+["n","Kameleoni spreminjajo barvo predvsem zato, da se skrijejo.",false,"Barva se spreminja predvsem zaradi sporazumevanja, razpoloženja in temperature."],
+["n","Če pogoltneš žvečilni gumi, ostane v želodcu sedem let.",false,"Prebavila jo izločijo v nekaj dneh, kot večino drugega, česar ne morejo prebaviti."],
+["f","Zvok se v vodi širi hitreje kot v zraku.",true,"V vodi potuje okoli 1480 m/s, v zraku le okoli 343 m/s, ker so molekule vode bližje skupaj."],
+["f","Težjemu telesu je treba za enak pospešek dati večjo silo.",true,"To pravi drugi Newtonov zakon: F = m · a. Večja masa pomeni večjo silo za isti pospešek."],
+["f","Telo se giblje samo, dokler nanj deluje sila.",false,"Brez sile se telo giblje naprej s stalno hitrostjo. Na Zemlji ga ustavljata trenje in zračni upor."],
+["f","Če ti potisneš steno, ona potisne tebe z enako veliko silo.",true,"Tretji Newtonov zakon: sili akcije in reakcije sta enako veliki, delujeta pa na različni telesi."],
+["f","Jeklena ladja plava, ker je jeklo lažje od vode.",false,"Jeklo je okoli osemkrat gostejše od vode. Ladja plava, ker je zaradi zraka v trupu njena povprečna gostota manjša od vode (Arhimedov zakon)."],
+["f","Topel zrak se dviga, ker je manj gost od hladnega.",true,"Pri segrevanju se zrak razširi in postane redkejši, zato se dvigne. Na tem delujejo toplozračni baloni."],
+["f","Zvok potuje hitreje v toplem zraku kot v hladnem.",true,"Pri 0 °C je hitrost zvoka okoli 331 m/s, pri 20 °C pa okoli 343 m/s."],
+["f","Črna majica se na soncu bolj segreje kot bela.",true,"Črna površina vpije več svetlobe, bela pa jo večinoma odbije."],
+["f","Mavrica nastane zaradi lomljenja in odboja svetlobe v dežnih kapljicah.",true,"V kapljici se svetloba lomi, odbije od zadnje stene in se razkloni na barve."],
+["f","Bela svetloba je sestavljena iz vseh barv mavrice.",true,"Prizma jo razstavi na barve spektra. To je pokazal Isaac Newton."],
+["f","Rdeča svetloba ima daljšo valovno dolžino kot modra.",true,"Rdeča ima okoli 700 nm, modra okoli 450 nm."],
+["f","Radijski valovi in svetloba sta obe elektromagnetno valovanje.",true,"Radijski valovi, mikrovalovi, svetloba in rentgenski žarki so vsi elektromagnetno valovanje. Razlikujejo se po valovni dolžini."],
+["f","Mikrovalovna pečica naredi hrano radioaktivno.",false,"Mikrovalovi vzbujajo molekule vode, zato se hrana segreje. Radioaktivnosti ne ustvarijo."],
+["f","Ptiči na visokonapetostni žici ne dobijo udara, ker se dotikajo samo ene žice.",true,"Skozi njihovo telo ne steče tok, ker je po vsem telesu enaka napetost. Nevarno bi bilo, če bi se dotaknili dveh žic ali tal."],
+["f","Če v vzporedni vezavi pregori ena žarnica, ostale svetijo naprej.",true,"Vsaka veja ima svojo pot za tok. Pri zaporedni vezavi bi ugasnile vse."],
+["f","Kovinska kljuka je na otip hladnejša od lesene, čeprav imata enako temperaturo.",true,"Kovina toploto iz roke odvaja hitreje, zato se nam zdi hladnejša."],
+["f","Pri dvakrat večji hitrosti je zavorna pot avtomobila dvakrat daljša.",false,"Zavorna pot raste s kvadratom hitrosti: pri dvakrat večji hitrosti je približno štirikrat daljša."],
+["f","Raketa v vesolju ne more pospeševati, ker se ni ob kaj odriniti.",false,"Raketa odriva izpušne pline nazaj, plini pa potisnejo raketo naprej. Zraka ne potrebuje."],
+["f","Pri enaki hitrosti ima težji tovornjak večjo kinetično energijo kot osebni avto.",true,"Kinetična energija je ½ · m · v², zato je sorazmerna z maso."],
+["f","Zemlja se vrti z vzhoda proti zahodu.",false,"Vrti se z zahoda proti vzhodu, zato se nam zdi, da Sonce vzhaja na vzhodu."],
+["f","Luna sama sveti kot Sonce.",false,"Luna odbija Sončevo svetlobo. Lunine faze nastanejo zato, ker vidimo različen del osvetljene strani."],
+["n","Kit je riba.",false,"Kiti so sesalci: dihajo s pljuči, skotijo žive mladiče in jih dojijo."],
+["n","Klorofil daje rastlinam zeleno barvo.",true,"Klorofil v listih vpija predvsem rdečo in modro svetlobo, zeleno pa odbija."],
+["n","Telo odraslega človeka je večinoma iz vode.",true,"Voda predstavlja okoli 60 % telesne mase odraslega človeka."]
+];
+const $=id=>document.getElementById(id),CATS={all:"Vse",f:"⚛️ Fizika",n:"🌱 Naravoslovje"};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let cat="all",list=[],i=0,score=0,streak=0,locked=false;
+function show(id){["start","quiz","end"].forEach(s=>$(s).hidden=s!==id)}
+function bestLine(){const b=store.get("mr-best-"+cat);$("bestline").textContent=b?"Tvoj rekord v tej temi: "+b+" točk":""}
+for(const k in CATS){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=CATS[k];b.setAttribute("aria-pressed",k===cat);b.addEventListener("click",()=>{cat=k;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));bestLine()});$("chips").append(b)}
+function start(){const F=Q.filter(q=>q[0]==="f"),N=Q.filter(q=>q[0]==="n");list=cat==="all"?shuf([...shuf(F).slice(0,8),...shuf(N).slice(0,2)]):shuf(cat==="f"?F:N).slice(0,10);i=0;score=0;streak=0;show("quiz");render()}
+function render(){locked=false;const q=list[i];$("cnt").textContent="Trditev "+(i+1)+" / "+list.length;$("score").textContent="Točke: "+score;$("streak").textContent=streak>1?"🔥 "+streak+" zapored":"";$("bar").style.width=i/list.length*100+"%";$("tag").textContent=q[0]==="f"?"Fizika":"Naravoslovje";$("stmt").textContent="„"+q[1]+"“";
+for(const b of[$("bf"),$("bt")]){b.disabled=false;b.className="ans"}$("fb").hidden=true;$("nx").hidden=true}
+function answer(v){if(locked)return;locked=true;const q=list[i],ok=v===q[2];if(ok){score++;streak++}else streak=0;
+$("bf").disabled=$("bt").disabled=true;const right=q[2]?$("bt"):$("bf"),pick=v?$("bt"):$("bf");right.classList.add("right");pick.classList.add("chosen");if(!ok)pick.classList.add("wrong");
+$("fb").className="fb "+(ok?"ok":"bad");$("fbt").textContent=(ok?"Pravilno! ":"Ni prav. ")+"To je "+(q[2]?"RESNICA":"MIT")+".";$("fbx").textContent=q[3];$("fb").hidden=false;
+$("score").textContent="Točke: "+score;$("streak").textContent=streak>1?"🔥 "+streak+" zapored":"";$("bar").style.width=(i+1)/list.length*100+"%";
+$("nx").textContent=i+1<list.length?"Naprej →":"Poglej rezultat";$("nx").hidden=false;$("nx").focus()}
+function next(){i++;if(i>=list.length)end();else render()}
+function end(){show("end");const n=list.length,p=score/n,b=+store.get("mr-best-"+cat)||0;if(score>b)store.set("mr-best-"+cat,score);
+$("endt").textContent=p>=.9?"Pravi fizik! ⚛️":p>=.7?"Odlično! 🚀":p>=.5?"Dobro, še malo vaje 💪":"Mit ali resnica? Poskusi znova! 🤔";$("endn").textContent=score+" / "+n;
+$("endm").textContent=score>b&&b>0?"Nov rekord! Prejšnji: "+b:"Tvoj rekord v tej temi: "+Math.max(b,score)+" točk";bestLine()}
+$("go").addEventListener("click",start);$("again").addEventListener("click",()=>{show("start");bestLine()});$("bf").addEventListener("click",()=>answer(false));$("bt").addEventListener("click",()=>answer(true));$("nx").addEventListener("click",next);
+document.addEventListener("keydown",e=>{if($("quiz").hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==="m")answer(false);if(k==="r")answer(true)});
+bestLine();
+</script></body></html>
